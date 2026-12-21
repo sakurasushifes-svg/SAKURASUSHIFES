@@ -102,6 +102,70 @@
   }
   draw();
 })();
+</script><section id="commande-31-dec" style="max-width:720px;margin:28px auto 40px;padding:24px;background:#fff;border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,0.08);font-family:Arial,sans-serif;direction:rtl;text-align:right;position:relative;z-index:2;">
+  <h2 style="margin:0 0 6px;color:#c81e3a;font-size:22px;">تأكيد طلب ليلة 31 ديسمبر — Sakura Sushi Fès</h2>
+  <p style="margin:0 0 18px;color:#555;font-size:14px;">التوصيل المجاني داخل فاس • الدفع عند الاستلام</p>
+
+  <form id="sakura-order-form" style="display:grid;gap:14px;">
+    <div>
+      <label for="full-name" style="display:block;font-weight:bold;margin-bottom:6px;">الاسم الكامل</label>
+      <input id="full-name" type="text" required placeholder="مثال: ياسين العلوي" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;box-sizing:border-box;" />
+    </div>
+
+    <div>
+      <label for="address" style="display:block;font-weight:bold;margin-bottom:6px;">العنوان في فاس</label>
+      <input id="address" type="text" required placeholder="الحي، الشارع، رقم العمارة..." style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;box-sizing:border-box;" />
+    </div>
+
+    <div>
+      <label for="phone" style="display:block;font-weight:bold;margin-bottom:6px;">رقم الهاتف</label>
+      <input id="phone" type="tel" required placeholder="06XXXXXXXX" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;box-sizing:border-box;" />
+    </div>
+
+    <div>
+      <label for="box-choice" style="display:block;font-weight:bold;margin-bottom:6px;">اختيار الطلب (الكوموند)</label>
+      <select id="box-choice" required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fff;box-sizing:border-box;">
+        <option value="Box 1 (199 DH - 34 pièces Sushi + 6 Nems Poulet + Soda 1L)">Box 1 — 199 DH (34 Sushi + 6 Nems + Soda 1L)</option>
+        <option value="Box 2 (269 DH - 50 pièces Sushi + 6 Nems Poulet + Soda 1L)">Box 2 — 269 DH (50 Sushi + 6 Nems + Soda 1L)</option>
+        <option value="Box 3 (439 DH - 100 pièces Sushi + 6 Nems Poulet + Soda 1L)">Box 3 — 439 DH (100 Sushi + 6 Nems + Soda 1L)</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="delivery-slot" style="display:block;font-weight:bold;margin-bottom:6px;">توقيت التوصيل (31 ديسمبر)</label>
+      <select id="delivery-slot" required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fff;box-sizing:border-box;">
+        <option value="18:00 - 19:30">18:00 - 19:30</option>
+        <option value="19:30 - 21:00">19:30 - 21:00</option>
+        <option value="21:00 - 23:00">21:00 - 23:00</option>
+      </select>
+    </div>
+
+    <button type="submit" style="background:#c81e3a;color:#fff;border:none;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;">
+      إرسال الطلب عبر واتساب (0674-081858)
+    </button>
+  </form>
+</section>
+
+<script>
+document.getElementById('sakura-order-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('full-name').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const box = document.getElementById('box-choice').value;
+  const slot = document.getElementById('delivery-slot').value;
+
+  const message =
+    `طلب جديد - Sakura Sushi Fès (31 ديسمبر)\n` +
+    `الاسم الكامل: ${name}\n` +
+    `العنوان: ${address}\n` +
+    `رقم الهاتف: ${phone}\n` +
+    `الكوموند: ${box}\n` +
+    `توقيت التوصيل: ${slot}`;
+
+  const url = `https://wa.me/212674081858?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+});
 </script>
 </body>
 </html>
