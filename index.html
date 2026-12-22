@@ -238,25 +238,32 @@
       draw();
     })();
 
-    document.getElementById('sakura-order-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('full-name').value.trim();
-      const address = document.getElementById('address').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const box = document.getElementById('box-choice').value;
-      const slot = document.getElementById('delivery-slot').value;
+  document.getElementById('sakura-order-form').addEventListener('submit', function (e) {
+  e.preventDefault();
 
-      const message =
-        `طلب جديد - Sakura Sushi Fès (31 ديسمبر)\n` +
-        `الاسم الكامل: ${name}\n` +
-        `العنوان: ${address}\n` +
-        `رقم الهاتف: ${phone}\n` +
-        `الكوموند: ${box}\n` +
-        `توقيت التوصيل: ${slot}`;
+  const name = (document.getElementById('full-name')?.value || '').trim();
+  const address = (document.getElementById('address')?.value || '').trim();
+  const phone = (document.getElementById('phone')?.value || '').trim();
+  const box = document.getElementById('box-choice')?.value || '';
+  const slot = document.getElementById('delivery-slot')?.value || '';
+  const notes = (document.getElementById('order-notes')?.value || '').trim();
 
-      const url = `https://wa.me/212674081858?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
-    });
+  const message =
+    `طلب جديد - Sakura Sushi Fès (31 ديسمبر)\n` +
+    `الاسم الكامل: ${name}\n` +
+    `العنوان: ${address}\n` +
+    `رقم الهاتف: ${phone}\n` +
+    `الكوموند: ${box}\n` +
+    `توقيت التوصيل: ${slot}\n` +
+    `ملاحظة / إضافة: ${notes || 'بدون ملاحظات'}`;
+
+  const url = `https://wa.me/212674081858?text=${encodeURIComponent(message)}`;
+
+  const win = window.open(url, '_blank', 'noopener,noreferrer');
+  if (!win) {
+    window.location.href = url;
+  }
+});
   </script>
 </body>
 </html>
